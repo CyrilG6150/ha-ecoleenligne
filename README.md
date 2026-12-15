@@ -1,7 +1,7 @@
 # Ecole En Ligne pour Home Assistant
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
-[![Validation](https://github.com/VOTRE_COMPTE/ha-ecoleenligne/actions/workflows/validate.yml/badge.svg)](https://github.com/VOTRE_COMPTE/ha-ecoleenligne/actions/workflows/validate.yml)
+[![Validation](https://github.com/CyrilG6150/ha-ecoleenligne/actions/workflows/validate.yml/badge.svg)](https://github.com/VOTRE_COMPTE/ha-ecoleenligne/actions/workflows/validate.yml)
 ![Version](https://img.shields.io/badge/version-0.4.1-blue)
 
 Intégration Home Assistant **non officielle** pour le portail scolaire
