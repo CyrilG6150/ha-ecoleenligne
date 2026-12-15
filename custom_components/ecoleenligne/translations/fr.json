@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ecole En Ligne",
+        "description": "Connexion au portail scolaire Ecole En Ligne (eConcept). L'intégration lit les données en lecture seule, une fois par heure.",
+        "data": {
+          "url": "Adresse du portail",
+          "etp": "Code de l'école (etp)",
+          "username": "Identifiant",
+          "password": "Mot de passe"
+        },
+        "data_description": {
+          "url": "Adresse de votre école, avec le chemin de version, par ex. https://www8.ecoleenligne.be/V01234-56a/",
+          "etp": "Valeur du paramètre etp= dans les adresses du portail. Inutile si l'adresse ci-dessus le contient déjà."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Ecole En Ligne : nouveau mot de passe",
+        "description": "Le portail refuse le mot de passe du compte {username}. Saisissez le mot de passe actuel.",
+        "data": {
+          "password": "Mot de passe"
+        }
+      },
+      "reconfigure": {
+        "title": "Ecole En Ligne : adresse du portail",
+        "description": "À utiliser quand le portail change de version (le chemin /Vxxxxx/ de l'adresse change).",
+        "data": {
+          "url": "Adresse du portail",
+          "etp": "Code de l'école (etp)"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Adresse invalide : elle doit contenir le chemin de version, par ex. /V01234-56a/.",
+      "missing_etp": "Code de l'école introuvable : indiquez la valeur du paramètre etp=.",
+      "invalid_auth": "Identifiant ou mot de passe refusé par le portail.",
+      "cannot_connect": "Impossible de joindre le portail.",
+      "no_children": "Connexion réussie, mais aucun enfant n'est visible sur ce compte.",
+      "unknown": "Erreur inattendue, voir le journal de Home Assistant."
+    },
+    "abort": {
+      "already_configured": "Ce compte est déjà configuré.",
+      "reauth_successful": "Mot de passe mis à jour.",
+      "reconfigure_successful": "Adresse mise à jour."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "journal_signe": { "name": "Journal de classe signé" }
+    },
+    "button": {
+      "signer_semaine": { "name": "Signer le journal (semaine en cours)" },
+      "signer_semaine_precedente": { "name": "Signer le journal (semaine précédente)" }
+    },
+    "sensor": {
+      "devoirs_demain": { "name": "À préparer pour demain" },
+      "devoirs_a_venir": { "name": "Devoirs à venir" },
+      "evaluations_a_venir": { "name": "Évaluations à venir" },
+      "derniere_cote": { "name": "Dernière cote" },
+      "moyenne_cotes": { "name": "Moyenne des cotes" },
+      "absences": { "name": "Absences" },
+      "comportement": { "name": "Rapports de comportement" },
+      "messages": { "name": "Messages non lus" },
+      "frais": { "name": "Frais impayés" },
+      "calendrier": { "name": "Événements du calendrier" },
+      "bulletin": { "name": "Bulletin" },
+      "unites_evaluees": { "name": "Unités évaluées" },
+      "dernier_resultat": { "name": "Dernier résultat" },
+      "documents": { "name": "Documents" }
+    },
+    "calendar": {
+      "journal": { "name": "Journal de classe" },
+      "jours_maison": { "name": "Jours à la maison" },
+      "calendrier_scolaire": { "name": "Calendrier scolaire" }
+    },
+    "todo": {
+      "devoirs": { "name": "Devoirs" }
+    }
+  }
+}

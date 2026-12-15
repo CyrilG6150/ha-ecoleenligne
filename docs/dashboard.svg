@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>Maquette du tableau de bord Ecole En Ligne (données fictives)</title>
+  <style>
+    .h { font-size: 16px; font-weight: 600; fill: #212121; }
+    .sh { font-size: 14px; font-weight: 600; fill: #424242; }
+    .t { font-size: 13px; fill: #212121; }
+    .s { font-size: 11px; fill: #777777; }
+    .g { fill: #777777; }
+    .b { font-weight: 600; }
+    .card { fill: #ffffff; stroke: #e0e0e0; }
+    .tn { font-size: 13px; font-weight: 600; fill: #212121; }
+    .ts { font-size: 12px; fill: #616161; }
+    .pill { font-size: 12px; font-weight: 600; }
+  </style>
+
+  <rect width="1200" height="760" fill="#fafafa"/>
+
+  <!-- En-tête -->
+  <text x="24" y="48" font-size="28" fill="#3c8dbc"><tspan font-weight="700">Ecole</tspan>EnLigne</text>
+  <text x="24" y="72" class="t">Alice · 1A · <tspan class="g">Mon école · semaine 50</tspan></text>
+
+  <!-- Ligne de tuiles -->
+  <g>
+    <rect x="20" y="92" width="186" height="56" rx="12" class="card"/>
+    <circle cx="48" cy="120" r="16" fill="#03a9f4" fill-opacity="0.2"/><circle cx="48" cy="120" r="6" fill="#03a9f4"/>
+    <text x="74" y="115" class="tn">À préparer</text><text x="74" y="133" class="ts">2 éléments</text>
+
+    <rect x="214" y="92" width="186" height="56" rx="12" class="card"/>
+    <circle cx="242" cy="120" r="16" fill="#4caf50" fill-opacity="0.2"/><text x="242" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#4caf50">✓</text>
+    <text x="268" y="115" class="tn">Journal signé</text><text x="268" y="133" class="ts">13 décembre 11:50</text>
+
+    <rect x="408" y="92" width="186" height="56" rx="12" class="card"/>
+    <circle cx="436" cy="120" r="16" fill="#f44336" fill-opacity="0.2"/><text x="436" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#f44336">€</text>
+    <text x="462" y="115" class="tn">Frais impayés</text><text x="462" y="133" class="ts">0</text>
+
+    <rect x="602" y="92" width="186" height="56" rx="12" class="card"/>
+    <circle cx="630" cy="120" r="16" fill="#ff9800" fill-opacity="0.2"/><circle cx="630" cy="120" r="6" fill="#ff9800"/>
+    <text x="656" y="115" class="tn">Absences</text><text x="656" y="133" class="ts">3</text>
+
+    <rect x="796" y="92" width="186" height="56" rx="12" class="card"/>
+    <circle cx="824" cy="120" r="16" fill="#9e9e9e" fill-opacity="0.2"/><text x="824" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#616161">↗</text>
+    <text x="850" y="124" class="tn">Ouvrir Ecole En Ligne</text>
+
+    <rect x="990" y="92" width="189" height="56" rx="12" class="card"/>
+    <circle cx="1018" cy="120" r="16" fill="#9c27b0" fill-opacity="0.2"/><circle cx="1018" cy="120" r="6" fill="#9c27b0"/>
+    <text x="1044" y="115" class="tn">Notification</text><text x="1044" y="133" class="ts">19:00</text>
+  </g>
+
+  <!-- Colonne de gauche (bleu) -->
+  <rect x="20" y="170" width="373" height="548" rx="16" fill="#03a9f4" fill-opacity="0.12"/>
+
+  <text x="36" y="199" class="h">Journal de classe</text>
+  <rect x="304" y="184" width="77" height="22" rx="11" fill="#4caf50" fill-opacity="0.18"/>
+  <text x="342" y="199" text-anchor="middle" class="pill" fill="#2e7d32">✓ Signé</text>
+  <rect x="32" y="212" width="349" height="64" rx="12" class="card"/>
+  <text x="46" y="237" class="t"><tspan fill="#00a65a" class="b">✓</tspan> Semaine 49 <tspan class="g">signée le 06/12 à 18:30</tspan></text>
+  <text x="46" y="261" class="t"><tspan fill="#00a65a" class="b">✓</tspan> Semaine 50 <tspan class="g">signée le 13/12 à 11:50</tspan></text>
+
+  <text x="36" y="302" class="h">À préparer</text>
+  <rect x="345" y="287" width="36" height="22" rx="11" fill="#03a9f4" fill-opacity="0.18"/>
+  <text x="363" y="302" text-anchor="middle" class="pill" fill="#0277bd">2</text>
+  <rect x="32" y="316" width="349" height="118" rx="12" class="card"/>
+  <text x="46" y="338" class="t g">Pour demain</text>
+  <text x="46" y="362" class="t b" style="fill:#3c8dbc">Mathématiques</text>
+  <text x="46" y="380" class="t">Exercices p. 42 et 43</text>
+  <text x="46" y="404" class="t b" style="fill:#dd4b39">Sciences</text>
+  <text x="46" y="422" class="t">Contrôle chapitre 3 · <tspan fill="#dd4b39">évaluation formative</tspan></text>
+
+  <text x="36" y="460" class="h">À venir</text>
+  <rect x="226" y="445" width="62" height="22" rx="11" fill="#f44336" fill-opacity="0.15"/>
+  <text x="257" y="460" text-anchor="middle" class="pill" fill="#c62828">1 éval.</text>
+  <rect x="294" y="445" width="87" height="22" rx="11" fill="#2196f3" fill-opacity="0.15"/>
+  <text x="337" y="460" text-anchor="middle" class="pill" fill="#1565c0">3 devoirs</text>
+  <rect x="32" y="474" width="349" height="96" rx="12" class="card"/>
+  <text x="46" y="499" class="t"><tspan fill="#dd4b39" class="b">demain</tspan> · <tspan class="b">Mathématiques</tspan> — Exercices p. 42</text>
+  <text x="46" y="523" class="t"><tspan class="g">mer. 16/12</tspan> · <tspan class="b">Français</tspan> — Lecture chapitre 5</text>
+  <text x="46" y="547" class="t"><tspan class="g">ven. 18/12</tspan> · <tspan class="b" fill="#dd4b39">Histoire</tspan> — Évaluation : la Préhistoire</text>
+
+  <text x="36" y="596" class="h">Documents à votre disposition</text>
+  <rect x="345" y="581" width="36" height="22" rx="11" fill="#ffc107" fill-opacity="0.25"/>
+  <text x="363" y="596" text-anchor="middle" class="pill" fill="#a66d00">2</text>
+  <rect x="32" y="610" width="349" height="96" rx="12" class="card"/>
+  <text x="46" y="634" class="t" style="fill:#3c8dbc" text-decoration="underline">Fiche de synthèse – chapitre 3</text>
+  <text x="46" y="652" class="s">Sciences › Chapitre 3 · 10/12/2026</text>
+  <text x="46" y="678" class="t" style="fill:#3c8dbc" text-decoration="underline">Correctif des exercices</text>
+  <text x="46" y="696" class="s">Mathématiques › Les nombres · 08/12/2026</text>
+
+  <!-- Colonne centrale (rouge) -->
+  <rect x="413" y="170" width="373" height="386" rx="16" fill="#f44336" fill-opacity="0.08"/>
+
+  <text x="429" y="199" class="h">Calendrier scolaire</text>
+  <rect x="738" y="184" width="36" height="22" rx="11" fill="#f44336" fill-opacity="0.15"/>
+  <text x="756" y="199" text-anchor="middle" class="pill" fill="#c62828">2</text>
+  <rect x="425" y="212" width="349" height="96" rx="12" class="card"/>
+  <text x="439" y="237" class="t"><tspan fill="#dd4b39" class="b">ven. 18/12</tspan> · Journée pédagogique · 13:00–16:00</text>
+  <text x="439" y="261" class="t"><tspan fill="#dd4b39" class="b">lun. 21/12 → dim. 03/01</tspan> · Congé de Noël</text>
+  <text x="439" y="285" class="t"><tspan class="g b">sam. 16/01</tspan> · Portes ouvertes</text>
+
+  <text x="429" y="334" class="h">Vie scolaire</text>
+  <rect x="425" y="348" width="170" height="56" rx="12" class="card"/>
+  <circle cx="453" cy="376" r="16" fill="#4caf50" fill-opacity="0.2"/><circle cx="453" cy="376" r="6" fill="#4caf50"/>
+  <text x="479" y="371" class="tn">Comportement</text><text x="479" y="389" class="ts">0</text>
+  <rect x="603" y="348" width="171" height="56" rx="12" class="card"/>
+  <circle cx="631" cy="376" r="16" fill="#2196f3" fill-opacity="0.2"/><circle cx="631" cy="376" r="6" fill="#2196f3"/>
+  <text x="657" y="371" class="tn">Messages</text><text x="657" y="389" class="ts">1</text>
+  <rect x="425" y="412" width="349" height="132" rx="12" class="card"/>
+  <text x="439" y="435" class="t b">Dernières absences</text>
+  <text x="439" y="459" class="t"><tspan class="g">lun. 07/12</tspan> · <tspan fill="#00a65a">Absence justifiée</tspan> · 1 pér.</text>
+  <text x="439" y="483" class="t"><tspan class="g">mar. 01/12</tspan> · <tspan fill="#00a65a">Absence justifiée</tspan> · 5 pér.</text>
+  <text x="439" y="507" class="t"><tspan class="g">mer. 25/11</tspan> · <tspan fill="#f39c12">Non défini</tspan> · 1 pér.</text>
+  <text x="439" y="531" class="t"><tspan class="g">lun. 16/11</tspan> · <tspan fill="#00a65a">Absence justifiée</tspan> · 2 pér.</text>
+
+  <!-- Colonne de droite (vert) -->
+  <rect x="806" y="170" width="373" height="560" rx="16" fill="#4caf50" fill-opacity="0.10"/>
+
+  <text x="822" y="199" class="h">Résultats</text>
+  <rect x="1057" y="184" width="110" height="22" rx="11" fill="#4caf50" fill-opacity="0.18"/>
+  <text x="1112" y="199" text-anchor="middle" class="pill" fill="#2e7d32">Moyenne 74 %</text>
+  <rect x="818" y="212" width="349" height="96" rx="12" class="card"/>
+  <text x="832" y="237" class="t"><tspan class="g">11/12</tspan> · <tspan class="b">Mathématiques</tspan> — Les fractions · <tspan fill="#00a65a" class="b">15/20</tspan></text>
+  <text x="832" y="261" class="t"><tspan class="g">09/12</tspan> · <tspan class="b">Français</tspan> — Dictée · <tspan fill="#f39c12" class="b">12/20</tspan></text>
+  <text x="832" y="285" class="t"><tspan class="g">04/12</tspan> · <tspan class="b">Sciences</tspan> — Le vivant · <tspan fill="#00a65a" class="b">17/20</tspan></text>
+
+  <text x="822" y="331" class="sh">Suivi des progrès</text>
+  <rect x="1101" y="317" width="66" height="22" rx="11" fill="#4caf50" fill-opacity="0.18"/>
+  <text x="1134" y="332" text-anchor="middle" class="pill" fill="#2e7d32">B (14)</text>
+  <rect x="818" y="344" width="349" height="70" rx="12" class="card"/>
+  <text x="832" y="369" class="t"><tspan class="g">11/12</tspan> · <tspan class="b">Mathématiques</tspan> — Fractions · <tspan fill="#5a9e1f" class="b">B (14)</tspan></text>
+  <text x="832" y="393" class="t"><tspan class="g">03/12</tspan> · <tspan class="b">Sciences</tspan> — Les écosystèmes · <tspan fill="#0F9ED5" class="b">A (18)</tspan></text>
+
+  <text x="822" y="441" class="h">Bulletin</text>
+  <rect x="1083" y="426" width="84" height="22" rx="11" fill="#4caf50" fill-opacity="0.18"/>
+  <text x="1125" y="441" text-anchor="middle" class="pill" fill="#2e7d32">15,4 /20</text>
+  <rect x="818" y="454" width="349" height="178" rx="12" class="card"/>
+  <text x="832" y="477" class="t g">1re période · notes sur 20</text>
+  <text x="832" y="501" class="t b">Matière</text><text x="1153" y="501" text-anchor="end" class="t b">Note</text>
+  <line x1="832" y1="509" x2="1153" y2="509" stroke="#e0e0e0"/>
+  <text x="832" y="527" class="t">Mathématiques</text><text x="1153" y="527" text-anchor="end" class="t b" style="fill:#00a65a">15</text>
+  <text x="832" y="551" class="t">Français</text><text x="1153" y="551" text-anchor="end" class="t b" style="fill:#f39c12">13,5</text>
+  <text x="832" y="575" class="t">Sciences</text><text x="1153" y="575" text-anchor="end" class="t b" style="fill:#00a65a">17</text>
+  <text x="832" y="599" class="t">Histoire</text><text x="1153" y="599" text-anchor="end" class="t b" style="fill:#00a65a">14,5</text>
+  <text x="832" y="623" class="t">Anglais</text><text x="1153" y="623" text-anchor="end" class="t b" style="fill:#00a65a">16</text>
+
+  <text x="822" y="658" class="sh">Unités d'apprentissage</text>
+  <rect x="1131" y="644" width="36" height="22" rx="11" fill="#4caf50" fill-opacity="0.18"/>
+  <text x="1149" y="659" text-anchor="middle" class="pill" fill="#2e7d32">6</text>
+  <rect x="818" y="670" width="349" height="48" rx="12" class="card"/>
+  <text x="832" y="699" class="t"><tspan fill="#0F9ED5" class="b">A 2</tspan> · <tspan fill="#5a9e1f" class="b">B 3</tspan> · <tspan fill="#c99a00" class="b">C 1</tspan> · <tspan fill="#f39c12" class="b">D 0</tspan> <tspan class="g">· 6 évaluées sur 40</tspan></text>
+
+  <text x="1180" y="750" text-anchor="end" class="s">Maquette · données fictives</text>
+</svg>

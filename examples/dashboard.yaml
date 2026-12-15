@@ -1,0 +1,490 @@
+# Tableau de bord « Ecole En Ligne » dans le style du portail (cartes natives uniquement).
+# Disposition : ligne de tuiles en haut, puis 3 colonnes sans vide entre les blocs :
+#   gauche (bleu)  : journal de classe, à préparer, à venir, documents
+#   centre (rouge) : calendrier scolaire, vie scolaire
+#   droite (vert)  : résultats, suivi des progrès, bulletin, unités d'apprentissage
+# Créez un tableau de bord vide › menu ⋮ › Modifier › menu ⋮ › Éditeur de configuration brute,
+# collez ce fichier (le JSON est du YAML valide), puis remplacez :
+#   - « alice » / « Alice » par le prénom de votre enfant ;
+#   - https://www8.ecoleenligne.be/V01234-56a/ et etp=monecole par l'adresse de votre portail ;
+#   - « Mon école » et la classe « 1A » dans l'en-tête.
+# La tuile « Heure de la notification » suppose l'assistant input_datetime.ecole_heure_de_la_notification
+# (voir examples/automation_lecture_portail.yaml).
+{
+  "views": [
+    {
+      "title": "Alice",
+      "path": "portail",
+      "icon": "mdi:bag-personal",
+      "type": "sections",
+      "max_columns": 3,
+      "header": {
+        "layout": "start",
+        "card": {
+          "type": "markdown",
+          "text_only": true,
+          "content": "# <font color=\"#3c8dbc\">**Ecole**EnLigne</font>\nAlice · 1A · <font color=\"#777777\">Mon école · semaine {{ now().isocalendar()[1] }}</font>"
+        }
+      },
+      "sections": [
+        {
+          "type": "grid",
+          "column_span": 3,
+          "cards": [
+            {
+              "type": "tile",
+              "entity": "sensor.alice_a_preparer_pour_demain",
+              "name": "À préparer",
+              "icon": "mdi:bag-personal",
+              "color": "light-blue",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.alice_journal_de_classe_signe",
+              "name": "Journal signé",
+              "icon": "mdi:check-decagram",
+              "color": "green",
+              "state_content": "signe_le",
+              "grid_options": {
+                "columns": 6
+              },
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "binary_sensor.alice_journal_de_classe_signe",
+                  "state": "on"
+                }
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.alice_journal_de_classe_signe",
+              "name": "Journal à signer",
+              "icon": "mdi:draw-pen",
+              "color": "orange",
+              "state_content": "semaine",
+              "grid_options": {
+                "columns": 6
+              },
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "binary_sensor.alice_journal_de_classe_signe",
+                  "state_not": "on"
+                }
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.ecole_en_ligne_frais_impayes",
+              "name": "Frais impayés",
+              "icon": "mdi:currency-eur",
+              "color": "red",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "url",
+                "url_path": "https://www8.ecoleenligne.be/V01234-56a/addons/frais/index.php?action=solde&opt=-1&id=-1&onglet=1&order=asc&etp=monecole"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.alice_absences",
+              "name": "Absences",
+              "icon": "mdi:account-cancel",
+              "color": "orange",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "shortcut",
+              "label": "Ouvrir Ecole En Ligne",
+              "icon": "mdi:open-in-new",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "url",
+                "url_path": "https://www8.ecoleenligne.be/V01234-56a/home.php?action=view&opt=-1&id=-1&order=desc&etp=monecole"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "input_datetime.ecole_heure_de_la_notification",
+              "name": "Heure de la notification",
+              "icon": "mdi:bell-clock",
+              "color": "purple",
+              "grid_options": {
+                "columns": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Journal de classe",
+              "icon": "mdi:book-open-page-variant-outline",
+              "badges": [
+                {
+                  "type": "entity",
+                  "entity": "binary_sensor.alice_journal_de_classe_signe",
+                  "name": "Signé",
+                  "color": "green",
+                  "show_name": true,
+                  "show_state": false,
+                  "show_icon": true,
+                  "icon": "mdi:check-decagram"
+                }
+              ],
+              "visibility": [
+                {
+                  "condition": "template",
+                  "value_template": "{{ is_state('binary_sensor.alice_journal_de_classe_signe', 'on') and state_attr('binary_sensor.alice_journal_de_classe_signe', 'semaine_precedente_signee') != false }}"
+                }
+              ]
+            },
+            {
+              "type": "markdown",
+              "content": "{%- set s = 'binary_sensor.alice_journal_de_classe_signe' -%}{%- set lp = state_attr(s, 'semaine_precedente_signee_le') -%}{%- set lc = state_attr(s, 'signe_le') -%}\n<font color=\"#00a65a\"><ha-icon icon=\"mdi:check-circle-outline\"></ha-icon></font> Semaine {{ state_attr(s, 'semaine_precedente') }} <font color=\"#777777\">signée le {{ as_datetime(lp).strftime('%d/%m à %H:%M') if lp else '?' }}</font>\n\n<font color=\"#00a65a\"><ha-icon icon=\"mdi:check-circle-outline\"></ha-icon></font> Semaine {{ state_attr(s, 'semaine') }} <font color=\"#777777\">signée le {{ as_datetime(lc).strftime('%d/%m à %H:%M') if lc else '?' }}</font>",
+              "visibility": [
+                {
+                  "condition": "template",
+                  "value_template": "{{ is_state('binary_sensor.alice_journal_de_classe_signe', 'on') and state_attr('binary_sensor.alice_journal_de_classe_signe', 'semaine_precedente_signee') != false }}"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "heading": "Journal de classe",
+              "icon": "mdi:book-open-page-variant-outline",
+              "badges": [
+                {
+                  "type": "entity",
+                  "entity": "binary_sensor.alice_journal_de_classe_signe",
+                  "name": "À signer",
+                  "color": "orange",
+                  "show_name": true,
+                  "show_state": false,
+                  "show_icon": true,
+                  "icon": "mdi:draw-pen"
+                }
+              ],
+              "visibility": [
+                {
+                  "condition": "template",
+                  "value_template": "{{ not is_state('binary_sensor.alice_journal_de_classe_signe', 'on') or state_attr('binary_sensor.alice_journal_de_classe_signe', 'semaine_precedente_signee') == false }}"
+                }
+              ]
+            },
+            {
+              "type": "markdown",
+              "content": "{%- set s = 'binary_sensor.alice_journal_de_classe_signe' -%}\n{% for w in [('semaine_precedente', 'semaine_precedente_signee', 'semaine_precedente_signee_le'), ('semaine', none, 'signe_le')] %}{% set ok = state_attr(s, w[1]) if w[1] else is_state(s, 'on') %}{% set le = state_attr(s, w[2]) %}<font color=\"{{ '#00a65a' if ok else '#f39c12' }}\"><ha-icon icon=\"{{ 'mdi:check-circle-outline' if ok else 'mdi:alert-circle-outline' }}\"></ha-icon></font> Semaine {{ state_attr(s, w[0]) }} {% if ok %}<font color=\"#777777\">signée{{ ' le ' ~ as_datetime(le).strftime('%d/%m à %H:%M') if le }}</font>{% else %}<font color=\"#f39c12\">**à signer**</font>{% endif %}\n\n{% endfor %}",
+              "visibility": [
+                {
+                  "condition": "template",
+                  "value_template": "{{ not is_state('binary_sensor.alice_journal_de_classe_signe', 'on') or state_attr('binary_sensor.alice_journal_de_classe_signe', 'semaine_precedente_signee') == false }}"
+                }
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "button.alice_signer_le_journal_semaine_precedente",
+              "name": "Signer la semaine précédente",
+              "icon": "mdi:draw-pen",
+              "color": "orange",
+              "tap_action": {
+                "action": "perform-action",
+                "perform_action": "button.press",
+                "target": {
+                  "entity_id": "button.alice_signer_le_journal_semaine_precedente"
+                },
+                "confirmation": {
+                  "text": "Signer le journal de classe de la semaine précédente sur le portail Ecole En Ligne ?"
+                }
+              },
+              "visibility": [
+                {
+                  "condition": "template",
+                  "value_template": "{{ not is_state('binary_sensor.alice_journal_de_classe_signe', 'on') or state_attr('binary_sensor.alice_journal_de_classe_signe', 'semaine_precedente_signee') == false }}"
+                },
+                {
+                  "condition": "template",
+                  "value_template": "{{ state_attr('binary_sensor.alice_journal_de_classe_signe', 'semaine_precedente_signee') == false }}"
+                }
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "button.alice_signer_le_journal_semaine_en_cours",
+              "name": "Signer la semaine en cours",
+              "icon": "mdi:draw-pen",
+              "color": "blue",
+              "tap_action": {
+                "action": "perform-action",
+                "perform_action": "button.press",
+                "target": {
+                  "entity_id": "button.alice_signer_le_journal_semaine_en_cours"
+                },
+                "confirmation": {
+                  "text": "Signer le journal de classe de la semaine en cours sur le portail Ecole En Ligne ?"
+                }
+              },
+              "visibility": [
+                {
+                  "condition": "template",
+                  "value_template": "{{ not is_state('binary_sensor.alice_journal_de_classe_signe', 'on') or state_attr('binary_sensor.alice_journal_de_classe_signe', 'semaine_precedente_signee') == false }}"
+                },
+                {
+                  "condition": "state",
+                  "entity": "binary_sensor.alice_journal_de_classe_signe",
+                  "state": "off"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "heading": "À préparer",
+              "icon": "mdi:bag-personal-outline",
+              "badges": [
+                {
+                  "type": "entity",
+                  "entity": "sensor.alice_a_preparer_pour_demain",
+                  "color": "light-blue",
+                  "show_state": true,
+                  "show_icon": true,
+                  "icon": "mdi:bag-personal"
+                }
+              ]
+            },
+            {
+              "type": "markdown",
+              "content": "{%- set jours = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'] -%}\n{%- set p = 'sensor.alice_a_preparer_pour_demain' -%}\n{%- set d = as_datetime(state_attr(p, 'date')).date() if state_attr(p, 'date') else none -%}\n<font color=\"#777777\">{{ 'Pour demain' if d and (d - now().date()).days == 1 else 'Pour ' ~ jours[d.weekday()] ~ ' ' ~ d.strftime('%d/%m') if d else 'Prochain jour de cours' }}</font>\n\n{% for e in state_attr(p, 'elements') or [] %}{% set ev = e.categorie.startswith('Évaluation') %}<font color=\"{{ '#dd4b39' if ev else '#3c8dbc' }}\"><ha-icon icon=\"{{ 'mdi:file-document-edit-outline' if ev else 'mdi:book-open-variant' }}\"></ha-icon></font> **{{ e.matiere }}**<br>{{ e.titre }}{% if ev %} · <font color=\"#dd4b39\">{{ e.categorie | lower }}</font>{% endif %}{% if e.detail and e.detail != e.titre %}<br><small><font color=\"#777777\">{{ e.detail | replace('\\n', ' ') }}</font></small>{% endif %}\n\n{% else %}<font color=\"#00a65a\">Rien à préparer.</font>\n{% endfor %}"
+            },
+            {
+              "type": "heading",
+              "heading": "À venir",
+              "icon": "mdi:calendar-clock",
+              "badges": [
+                {
+                  "type": "entity",
+                  "entity": "sensor.alice_evaluations_a_venir",
+                  "name": "éval.",
+                  "color": "red",
+                  "show_name": true,
+                  "show_icon": true,
+                  "icon": "mdi:file-document-edit-outline",
+                  "show_state": true
+                },
+                {
+                  "type": "entity",
+                  "entity": "sensor.alice_devoirs_a_venir",
+                  "name": "devoirs",
+                  "color": "blue",
+                  "show_name": true,
+                  "show_icon": true,
+                  "icon": "mdi:book-open-variant",
+                  "show_state": true
+                }
+              ]
+            },
+            {
+              "type": "markdown",
+              "content": "{%- set jours = ['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'] -%}\n{%- set items = ((state_attr('sensor.alice_evaluations_a_venir', 'elements') or []) + (state_attr('sensor.alice_devoirs_a_venir', 'elements') or [])) | sort(attribute='date') -%}\n{% for e in items %}{% set dd = as_datetime(e.date).date() %}{% set n = (dd - now().date()).days %}{% set ev = e.categorie.startswith('Évaluation') %}<font color=\"{{ '#dd4b39' if n <= 1 else '#777777' }}\">{{ \"**aujourd'hui**\" if n == 0 else '**demain**' if n == 1 else jours[dd.weekday()] ~ ' ' ~ dd.strftime('%d/%m') }}</font> · <font color=\"{{ '#dd4b39' if ev else '#3c8dbc' }}\"><ha-icon icon=\"{{ 'mdi:file-document-edit-outline' if ev else 'mdi:book-open-variant' }}\"></ha-icon></font> **{{ e.matiere }}** — {{ e.titre }}\n\n{% else %}<font color=\"#00a65a\">Rien de prévu dans les 30 prochains jours de cours.</font>{% endfor %}"
+            },
+            {
+              "type": "heading",
+              "heading": "Documents à votre disposition",
+              "icon": "mdi:folder-open-outline",
+              "badges": [
+                {
+                  "type": "entity",
+                  "entity": "sensor.alice_documents",
+                  "color": "amber",
+                  "show_state": true,
+                  "show_icon": true,
+                  "icon": "mdi:file-document-multiple-outline"
+                }
+              ]
+            },
+            {
+              "type": "markdown",
+              "content": "{% for d in state_attr('sensor.alice_documents', 'derniers_documents') or [] %}<font color=\"#f39c12\"><ha-icon icon=\"mdi:file-document-outline\"></ha-icon></font> [{{ d.titre }}]({{ d.url }})<br><small><font color=\"#777777\">{{ d.matiere }} › {{ d.dossier }}{{ ' · ' ~ as_datetime(d.depose_le).strftime('%d/%m/%Y') if d.depose_le }}</font></small>\n\n{% else %}<font color=\"#777777\">Aucun document.</font>{% endfor %}"
+            }
+          ],
+          "background": {
+            "color": "light-blue",
+            "opacity": 12
+          }
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Calendrier scolaire",
+              "icon": "mdi:calendar-star",
+              "badges": [
+                {
+                  "type": "entity",
+                  "entity": "sensor.ecole_en_ligne_evenements_du_calendrier",
+                  "color": "red",
+                  "show_state": true,
+                  "show_icon": true,
+                  "icon": "mdi:calendar-alert"
+                }
+              ]
+            },
+            {
+              "type": "markdown",
+              "content": "{%- set jours = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'] -%}\n{% for e in state_attr('sensor.ecole_en_ligne_evenements_du_calendrier', 'prochains_evenements') or [] %}{% set d1 = as_datetime(e.debut) %}{% set d2 = as_datetime(e.fin) %}{% set n = (d1.date() - now().date()).days %}<font color=\"{{ '#dd4b39' if n <= 7 else '#777777' }}\">**{{ jours[d1.weekday()] }} {{ d1.strftime('%d/%m') }}**{{ ' → ' ~ jours[d2.weekday()] ~ ' ' ~ d2.strftime('%d/%m') if d2.date() != d1.date() }}</font> · {{ e.titre }}{{ ' · ' ~ d1.strftime('%H:%M') ~ '–' ~ d2.strftime('%H:%M') if d2.date() == d1.date() and d1.hour > 8 }}\n\n{% else %}<font color=\"#777777\">Aucun événement dans les 60 prochains jours.</font>{% endfor %}"
+            },
+            {
+              "type": "heading",
+              "heading": "Vie scolaire",
+              "icon": "mdi:clipboard-list-outline"
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.alice_rapports_de_comportement",
+              "name": "Comportement",
+              "icon": "mdi:alert-octagon-outline",
+              "color": "green",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.ecole_en_ligne_messages_non_lus",
+              "name": "Messages",
+              "icon": "mdi:email-outline",
+              "color": "blue",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "url",
+                "url_path": "https://www8.ecoleenligne.be/V01234-56a/addons/messagerie/index.php?action=input&opt=-1&id=-1&order=desc&etp=monecole"
+              }
+            },
+            {
+              "type": "markdown",
+              "content": "{%- set jours = ['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'] -%}\n**Dernières absences**\n\n{% for a in (state_attr('sensor.alice_absences', 'dernieres_absences') or [])[:5] %}{% set dd = as_datetime(a.date).date() if a.date is string and a.date[:2] == '20' else none %}{% set nd = a.type == 'Non Défini' %}<font color=\"#777777\">{{ jours[dd.weekday()] ~ ' ' ~ dd.strftime('%d/%m') if dd else a.date }}</font> · <font color=\"{{ '#f39c12' if nd else '#00a65a' }}\">{{ a.type }}</font> · {{ a.periodes | count }} pér.\n\n{% endfor %}"
+            },
+            {
+              "type": "markdown",
+              "visibility": [
+                {
+                  "condition": "template",
+                  "value_template": "{{ (state_attr('sensor.ecole_en_ligne_messages_non_lus', 'boite_de_reception') or 0) > 0 }}"
+                }
+              ],
+              "content": "**Messagerie**\n\n{% for m in state_attr('sensor.ecole_en_ligne_messages_non_lus', 'derniers_messages') or [] %}{{ '<font color=\"#dd4b39\">●</font> ' if m.non_lu }}**{{ m.expediteur }}** — {{ m.sujet }} <font color=\"#777777\">· {{ m.date }}</font>\n\n{% endfor %}"
+            }
+          ],
+          "background": {
+            "color": "red",
+            "opacity": 8
+          }
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Résultats",
+              "icon": "mdi:chart-bar",
+              "badges": [
+                {
+                  "type": "entity",
+                  "entity": "sensor.alice_moyenne_des_cotes",
+                  "name": "Moyenne",
+                  "color": "green",
+                  "show_name": true,
+                  "show_icon": true,
+                  "icon": "mdi:chart-bar",
+                  "show_state": true
+                }
+              ]
+            },
+            {
+              "type": "markdown",
+              "content": "{%- set cotes = state_attr('sensor.alice_derniere_cote', 'dernieres_cotes') or [] -%}\n{% for c in cotes %}{% set pc = c.pourcentage %}{% set col = '#00a65a' if pc is number and pc >= 70 else '#f39c12' if pc is number and pc >= 50 else '#dd4b39' if pc is number else '#777777' %}<font color=\"#777777\">{{ as_datetime(c.date).strftime('%d/%m') if c.date else '' }}</font> · **{{ c.matiere }}** — {{ c.titre }} · <font color=\"{{ col }}\">**{{ c.cote }}/{{ c.max_cote }}**</font>\n\n{% else %}<font color=\"#777777\">Aucune cote encodée.</font>{% endfor %}\n{% set pm = state_attr('sensor.alice_moyenne_des_cotes', 'par_matiere') or {} %}{% if pm %}<small><font color=\"#777777\">Par matière : {% for m, v in pm.items() %}{{ m }} {{ v | round(0) | int if v is number else '–' }} %{{ ' · ' if not loop.last }}{% endfor %}</font></small>{% endif %}"
+            },
+            {
+              "type": "heading",
+              "heading": "Suivi des progrès",
+              "heading_style": "subtitle",
+              "icon": "mdi:chart-timeline-variant",
+              "badges": [
+                {
+                  "type": "entity",
+                  "entity": "sensor.alice_dernier_resultat",
+                  "color": "green",
+                  "show_state": true,
+                  "show_icon": true,
+                  "icon": "mdi:chart-timeline-variant"
+                }
+              ]
+            },
+            {
+              "type": "markdown",
+              "content": "{%- set r = state_attr('sensor.alice_dernier_resultat', 'derniers_resultats') or [] -%}\n{%- set col = {'A': '#0F9ED5', 'B': '#5a9e1f', 'C': '#c99a00', 'D': '#f39c12'} -%}\n{% for t in r[:5] %}<font color=\"#777777\">{{ as_datetime(t.partage_le).strftime('%d/%m') if t.partage_le else '' }}</font> · **{{ t.matiere }}** — {{ t.titre }} · <font color=\"{{ col.get(t.niveau, '#777777') }}\">**{{ t.niveau or '' }}**{{ ' (' ~ t.cote ~ ')' if t.cote }}</font>{% if t.remarque %}<br><small><font color=\"#777777\">{{ t.remarque }}</font></small>{% endif %}\n\n{% else %}<font color=\"#777777\">Aucun résultat partagé.</font>{% endfor %}"
+            },
+            {
+              "type": "heading",
+              "heading": "Bulletin",
+              "icon": "mdi:certificate-outline",
+              "badges": [
+                {
+                  "type": "entity",
+                  "entity": "sensor.alice_bulletin",
+                  "color": "green",
+                  "show_state": true,
+                  "show_icon": true,
+                  "icon": "mdi:certificate-outline"
+                }
+              ]
+            },
+            {
+              "type": "markdown",
+              "content": "{%- set b = 'sensor.alice_bulletin' -%}{%- set per = state_attr(b, 'periode') -%}\n<font color=\"#777777\">{{ per ~ ' · notes sur 20' if per else 'Aucune note encodée' }}</font>\n\n| Matière | Note |\n|:--|--:|\n{% for l in state_attr(b, 'matieres') or [] %}{% set n = l.notes.get(per, '') if per else '' %}{% if n %}{% set v = n | replace(',', '.') | float(none) %}| {{ l.matiere }} | <font color=\"{{ '#777777' if v is none else '#00a65a' if v >= 14 else '#f39c12' if v >= 10 else '#dd4b39' }}\">**{{ n }}**</font> |\n{% endif %}{% endfor %}"
+            },
+            {
+              "type": "heading",
+              "heading": "Unités d'apprentissage",
+              "heading_style": "subtitle",
+              "icon": "mdi:view-grid-outline",
+              "badges": [
+                {
+                  "type": "entity",
+                  "entity": "sensor.alice_unites_evaluees",
+                  "color": "green",
+                  "show_state": true,
+                  "show_icon": true,
+                  "icon": "mdi:view-grid-outline"
+                }
+              ]
+            },
+            {
+              "type": "markdown",
+              "content": "{%- set u = 'sensor.alice_unites_evaluees' -%}{%- set rep = state_attr(u, 'repartition') or {} -%}\n{%- set col = {'A': '#0F9ED5', 'B': '#5a9e1f', 'C': '#c99a00', 'D': '#f39c12'} -%}\n{% for n in ['A', 'B', 'C', 'D'] %}<font color=\"{{ col[n] }}\">**{{ n }}** {{ rep.get(n, 0) }}</font>{{ ' · ' if not loop.last }}{% endfor %} <font color=\"#777777\">· {{ states(u) }} évaluées sur {{ state_attr(u, 'total_unites') }}</font>\n\n{% for x in state_attr(u, 'unites') or [] %}<font color=\"{{ col.get(x.niveau, '#777777') }}\">**{{ x.niveau or '·' }}**</font> **{{ x.matiere }}** — {{ x.unite }} {{ x.libelle }}{{ ' · ' ~ x.cote ~ '/20' if x.cote }}{% if x.commentaire %}<br><small><font color=\"#777777\">{{ x.commentaire }}</font></small>{% endif %}\n\n{% endfor %}<small><font color=\"#777777\">A : attendus atteints et dépassés · B : atteints, à consolider · C : en voie d'être atteints · D : non atteints</font></small>"
+            }
+          ],
+          "background": {
+            "color": "green",
+            "opacity": 10
+          }
+        }
+      ]
+    }
+  ]
+}

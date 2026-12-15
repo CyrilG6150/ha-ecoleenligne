@@ -1,0 +1,55 @@
+# Lecture du portail une fois par jour, 10 minutes avant la notification du soir.
+#
+# Pourquoi : certains portails envoient un e-mail « Votre identifiant a été utilisé »
+# à chaque connexion. Avec la lecture automatique toutes les heures, cela fait une
+# vingtaine d'e-mails par jour. Une lecture quotidienne suffit le plus souvent.
+#
+# Mise en place :
+#   1. Créez l'assistant « École – heure de la notification » (Paramètres › Appareils
+#      et services › Entrées › Créer une entrée › Date et/ou heure › heure seule),
+#      sans valeur initiale, puis réglez-le (par exemple 19:00).
+#   2. Désactivez la lecture horaire de l'intégration : Paramètres › Appareils et
+#      services › Ecole En Ligne › menu ⋮ › Options du système › décochez
+#      « Activer l'interrogation des changements ».
+#   3. Créez cette automatisation : Paramètres › Automatisations › Créer › menu ⋮ ›
+#      Modifier en YAML, collez ce fichier et remplacez « alice » par le prénom de
+#      votre enfant tel qu'il apparaît dans les entités.
+#
+# Le portail est aussi lu au démarrage de Home Assistant et juste après une
+# signature du journal. Lancer l'automatisation à la main relit le portail.
+
+alias: École - lecture du portail (Alice)
+description: >-
+  Lit le portail une fois par jour, 10 minutes avant la notification du soir. Si la
+  lecture échoue, nouvel essai après 3 minutes, deux fois au maximum.
+triggers:
+  - trigger: time
+    at:
+      entity_id: input_datetime.ecole_heure_de_la_notification
+      offset: "-00:10:00"
+actions:
+  - repeat:
+      sequence:
+        - if:
+            - condition: template
+              value_template: "{{ repeat.index > 1 }}"
+          then:
+            - delay:
+                minutes: 3
+        # Relit tout le portail : toutes les entités de l'intégration sont mises à
+        # jour ensemble, quel que soit le capteur visé.
+        - action: homeassistant.update_entity
+          target:
+            entity_id: sensor.alice_absences
+          continue_on_error: true
+      until:
+        - condition: or
+          conditions:
+            - condition: not
+              conditions:
+                - condition: state
+                  entity_id: sensor.alice_absences
+                  state: unavailable
+            - condition: template
+              value_template: "{{ repeat.index >= 3 }}"
+mode: single

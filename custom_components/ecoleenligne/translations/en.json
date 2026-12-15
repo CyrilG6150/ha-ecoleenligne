@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ecole En Ligne",
+        "description": "Connect to the Ecole En Ligne (eConcept) school portal. Data is read only, once per hour.",
+        "data": {
+          "url": "Portal URL",
+          "etp": "School code (etp)",
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "url": "Your school's address including the version path, e.g. https://www8.ecoleenligne.be/V01234-56a/",
+          "etp": "Value of the etp= parameter in portal URLs. Not needed if the URL above already contains it."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Ecole En Ligne: new password",
+        "description": "The portal rejects the password of account {username}. Enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Ecole En Ligne: portal URL",
+        "description": "Use this when the portal moves to a new version (the /Vxxxxx/ path changes).",
+        "data": {
+          "url": "Portal URL",
+          "etp": "School code (etp)"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Invalid URL: it must contain the version path, e.g. /V01234-56a/.",
+      "missing_etp": "School code not found: enter the value of the etp= parameter.",
+      "invalid_auth": "Username or password rejected by the portal.",
+      "cannot_connect": "Unable to reach the portal.",
+      "no_children": "Logged in, but no child is visible on this account.",
+      "unknown": "Unexpected error, see the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "Password updated.",
+      "reconfigure_successful": "URL updated."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "journal_signe": { "name": "Class diary signed" }
+    },
+    "button": {
+      "signer_semaine": { "name": "Sign class diary (this week)" },
+      "signer_semaine_precedente": { "name": "Sign class diary (previous week)" }
+    },
+    "sensor": {
+      "devoirs_demain": { "name": "Due next school day" },
+      "devoirs_a_venir": { "name": "Upcoming homework" },
+      "evaluations_a_venir": { "name": "Upcoming tests" },
+      "derniere_cote": { "name": "Latest grade" },
+      "moyenne_cotes": { "name": "Grade average" },
+      "absences": { "name": "Absences" },
+      "comportement": { "name": "Behaviour reports" },
+      "messages": { "name": "Unread messages" },
+      "frais": { "name": "Unpaid fees" },
+      "calendrier": { "name": "Calendar events" },
+      "bulletin": { "name": "Report card" },
+      "unites_evaluees": { "name": "Assessed units" },
+      "dernier_resultat": { "name": "Latest result" },
+      "documents": { "name": "Documents" }
+    },
+    "calendar": {
+      "journal": { "name": "Class diary" },
+      "jours_maison": { "name": "Days at home" },
+      "calendrier_scolaire": { "name": "School calendar" }
+    },
+    "todo": {
+      "devoirs": { "name": "Homework" }
+    }
+  }
+}

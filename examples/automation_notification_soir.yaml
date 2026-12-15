@@ -1,0 +1,128 @@
+# Notification du soir : ce qu'il faut préparer pour le prochain jour de cours,
+# et rappel de signature du journal de la semaine précédente tant qu'il n'est pas
+# signé (sauf si cette semaine était entièrement en congé d'après le calendrier
+# scolaire). Le bouton « Signer » de la notification signe le journal sur le portail.
+#
+# À adapter :
+#   - « alice » : le prénom de votre enfant tel qu'il apparaît dans les entités ;
+#   - notify.mobile_app_mon_telephone : votre service de notification
+#     (application mobile Home Assistant, pour le bouton d'action).
+#
+# Prérequis : un assistant « Date et/ou heure » (heure seule) nommé
+# « École – heure de la notification » (input_datetime.ecole_heure_de_la_notification),
+# réglé par exemple sur 19:00. Ne lui donnez pas de valeur initiale : elle écraserait
+# votre réglage à chaque redémarrage. Voir aussi automation_lecture_portail.yaml.
+#
+# Utilisation : Paramètres › Automatisations › Créer › menu ⋮ › Modifier en YAML,
+# puis collez ce fichier.
+
+alias: École - notification du soir (Alice)
+description: >-
+  Chaque soir à l'heure du réglage « École – heure de la notification » : ce qu'il
+  faut préparer pour le prochain jour de cours et rappel de signature du journal de
+  la semaine précédente (sauf semaine de congé).
+triggers:
+  - trigger: time
+    at: input_datetime.ecole_heure_de_la_notification
+    id: soir
+  - trigger: event
+    event_type: mobile_app_notification_action
+    event_data:
+      action: ECOLE_SIGNER
+    id: signer
+variables:
+  capteur_prep: sensor.alice_a_preparer_pour_demain
+  capteur_signature: binary_sensor.alice_journal_de_classe_signe
+  calendrier_scolaire: calendar.ecole_en_ligne_calendrier_scolaire
+actions:
+  - choose:
+      # Bouton « Signer » pressé dans la notification
+      - conditions:
+          - condition: trigger
+            id: signer
+        sequence:
+          - variables:
+              semaine: "{{ state_attr(capteur_signature, 'semaine_precedente') }}"
+          - if:
+              - condition: state
+                entity_id: binary_sensor.alice_journal_de_classe_signe
+                attribute: semaine_precedente_signee
+                state: true
+            then:
+              - action: notify.mobile_app_mon_telephone
+                data:
+                  title: Journal de classe
+                  message: Le journal de la semaine {{ semaine }} était déjà signé.
+                  data:
+                    tag: ecole_soir
+              - stop: Déjà signé
+          - action: button.press
+            target:
+              entity_id: button.alice_signer_le_journal_semaine_precedente
+            continue_on_error: true
+          - wait_template: "{{ state_attr(capteur_signature, 'semaine_precedente_signee') == true }}"
+            timeout:
+              minutes: 2
+            continue_on_timeout: true
+          - action: notify.mobile_app_mon_telephone
+            data:
+              title: Journal de classe
+              message: >-
+                {% if wait.completed %}✅ Journal de la semaine {{ semaine }} signé.{% else %}⚠️
+                La signature de la semaine {{ semaine }} n'a pas pu être confirmée.
+                Vérifiez sur le portail Ecole En Ligne.{% endif %}
+              data:
+                tag: ecole_soir
+    # 19 h : notification du soir
+    default:
+      # Congés de la semaine précédente (lundi à vendredi)
+      - action: calendar.get_events
+        target:
+          entity_id: calendar.ecole_en_ligne_calendrier_scolaire
+        data:
+          start_date_time: "{{ (today_at() - timedelta(days=now().weekday() + 7)).isoformat() }}"
+          end_date_time: "{{ (today_at() - timedelta(days=now().weekday() + 2)).isoformat() }}"
+        response_variable: agenda_semaine
+        continue_on_error: true
+      - variables:
+          prep: "{{ state_attr(capteur_prep, 'elements') or [] }}"
+          jour_cours: "{{ state_attr(capteur_prep, 'date') }}"
+          jours_conge: >-
+            {%- set ev = (agenda_semaine.get(calendrier_scolaire, {}).get('events', [])
+                if agenda_semaine is defined and agenda_semaine is mapping else [])
+                | selectattr('summary', 'search', '(?i)cong|vacan|vavan|f[ée]ri') | list -%}
+            {%- set lundi = now().date() - timedelta(days=now().weekday() + 7) -%}
+            {%- set ns = namespace(n=0) -%}
+            {%- for i in range(5) -%}
+              {%- set j = (lundi + timedelta(days=i)).isoformat() -%}
+              {%- if ev | selectattr('start', 'le', j ~ 'T23:59') | selectattr('end', 'gt', j) | list | count > 0 -%}
+                {%- set ns.n = ns.n + 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {{ ns.n }}
+          a_signer: >-
+            {{ state_attr(capteur_signature, 'semaine_precedente_signee') == false
+               and jours_conge | int(0) < 5 }}
+          semaine: "{{ state_attr(capteur_signature, 'semaine_precedente') }}"
+          quand: >-
+            {% set jours = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'] %}
+            {{ 'demain' if not jour_cours or jour_cours == (now().date() + timedelta(days=1)).isoformat()
+               else jours[as_datetime(jour_cours).weekday()] }}
+      # Rien n'est envoyé les soirs sans rien à préparer ni à signer
+      - condition: template
+        value_template: "{{ prep | count > 0 or a_signer }}"
+      - action: notify.mobile_app_mon_telephone
+        data:
+          title: >-
+            {% if prep | count > 0 %}Alice : {{ prep | count }} élément{{ 's' if prep | count > 1 }} pour {{ quand }}
+            {%- else %}Alice : rien à préparer pour {{ quand }}{% endif %}
+          message: |-
+            {% for e in prep %}{{ '📝 ' if e.categorie.startswith('Évaluation') else '• ' }}{{ e.matiere }} : {{ e.titre }}
+            {% endfor %}{% if a_signer %}✍️ {{ 'Signature de la semaine' if now().weekday() == 0 else 'Rappel : journal de la semaine' }} {{ semaine }} {{ 'à faire' if now().weekday() == 0 else 'toujours pas signé' }}.{% endif %}
+          data:
+            tag: ecole_soir
+            group: ecole
+            actions: >-
+              {{ [{'action': 'ECOLE_SIGNER', 'title': 'Signer la semaine ' ~ semaine}] if a_signer else [] }}
+mode: queued
+max: 3
