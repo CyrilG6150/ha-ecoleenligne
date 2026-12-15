@@ -1,0 +1,26 @@
+name: Release
+
+# Publier une release GitHub (tag v0.3.0, etc.) joint un zip prêt pour HACS.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier que le tag correspond à la version du manifest
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('custom_components/ecoleenligne/manifest.json'))['version'])")
+          test "v${version}" = "${GITHUB_REF_NAME}" || test "${version}" = "${GITHUB_REF_NAME}" || {
+            echo "Le tag ${GITHUB_REF_NAME} ne correspond pas à la version ${version} du manifest"; exit 1; }
+      - name: Créer le zip
+        run: cd custom_components/ecoleenligne && zip -r ../../ecoleenligne.zip . -x '__pycache__/*'
+      - name: Joindre le zip à la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${GITHUB_REF_NAME}" ecoleenligne.zip --clobber

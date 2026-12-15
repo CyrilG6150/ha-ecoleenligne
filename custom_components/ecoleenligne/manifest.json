@@ -1,12 +1,12 @@
 {
   "domain": "ecoleenligne",
   "name": "Ecole En Ligne (eConcept)",
-  "codeowners": ["@VOTRE_COMPTE"],
+  "codeowners": ["@CyrilG6150"],
   "config_flow": true,
-  "documentation": "https://github.com/VOTRE_COMPTE/ha-ecoleenligne",
+  "documentation": "https://github.com/CyrilG6150/ha-ecoleenligne",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/VOTRE_COMPTE/ha-ecoleenligne/issues",
+  "issue_tracker": "https://github.com/CyrilG6150/ha-ecoleenligne/issues",
   "requirements": [],
   "version": "0.4.1"
 }
