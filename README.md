@@ -60,12 +60,12 @@ Un compte parent avec plusieurs enfants crée un appareil par enfant.
 ### Avec HACS (recommandé)
 
 1. HACS › menu ⋮ › **Dépôts personnalisés**.
-2. Ajoutez `https://github.com/VOTRE_COMPTE/ha-ecoleenligne`, catégorie **Intégration**.
+2. Ajoutez `https://github.com/CyrilG6150/ha-ecoleenligne`, catégorie **Intégration**.
 3. Installez **Ecole En Ligne (eConcept)**, puis redémarrez Home Assistant.
 
 ### Manuellement
 
-1. Téléchargez `ecoleenligne.zip` depuis la [dernière release](https://github.com/VOTRE_COMPTE/ha-ecoleenligne/releases/latest).
+1. Téléchargez `ecoleenligne.zip` depuis la [dernière release](https://github.com/CyrilG6150/ha-ecoleenligne/releases/latest).
 2. Décompressez-le dans `config/custom_components/ecoleenligne/`.
 3. Redémarrez Home Assistant.
 
