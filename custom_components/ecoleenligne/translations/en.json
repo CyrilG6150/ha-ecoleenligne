@@ -11,7 +11,7 @@
           "password": "Password"
         },
         "data_description": {
-          "url": "Your school's address including the version path, e.g. https://www8.ecoleenligne.be/V01234-56a/",
+          "url": "Your school's address including the version path, e.g. {example_url}",
           "etp": "Value of the etp= parameter in portal URLs. Not needed if the URL above already contains it."
         }
       },

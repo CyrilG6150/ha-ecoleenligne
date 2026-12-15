@@ -27,6 +27,9 @@ for f in sorted(ROOT.rglob("*.py")):
     ast.parse(f.read_text(encoding="utf-8"), filename=str(f))
 for f in sorted(ROOT.rglob("*.json")):
     json.loads(f.read_text(encoding="utf-8"))
+# Règle hassfest : pas d'adresse web dans les traductions (utiliser un emplacement {...}).
+for f in sorted((ROOT / "translations").glob("*.json")):
+    assert "http" not in f.read_text(encoding="utf-8"), f"adresse web dans {f.name}"
 print("syntaxe OK")
 
 # 2. URL

@@ -19,7 +19,7 @@ from homeassistant.helpers.selector import (
 )
 
 from .api import CannotConnect, EcoleEnLigneClient, EcoleEnLigneError, InvalidAuth
-from .const import CONF_BASE_URL, CONF_ETP, CONF_URL, DOMAIN
+from .const import CONF_BASE_URL, CONF_ETP, CONF_URL, DOMAIN, EXAMPLE_URL
 from .parsing import Child, parse_children, parse_portal_url
 
 _LOGGER = logging.getLogger(__name__)
@@ -115,6 +115,8 @@ class EcoleEnLigneConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, suggested),
             errors=errors,
+            # Les traductions ne peuvent pas contenir d'adresse web (règle hassfest).
+            description_placeholders={"example_url": EXAMPLE_URL},
         )
 
     async def async_step_reauth(

@@ -10,6 +10,9 @@ CONF_BASE_URL = "base_url"
 CONF_ETP = "etp"
 CONF_URL = "url"
 
+# Exemple affiché dans l'aide du formulaire (fictif).
+EXAMPLE_URL = "https://www8.ecoleenligne.be/V01234-56a/"
+
 UPDATE_INTERVAL = timedelta(minutes=60)
 # Après un échec (réseau, DNS, portail indisponible) : nouvel essai après 5 min,
 # puis 10, 20, 40 min, sans jamais dépasser l'intervalle normal.
