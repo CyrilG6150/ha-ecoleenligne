@@ -1,0 +1,728 @@
+# Variante « style du portail » du tableau de bord (facultative).
+# Reprend l'apparence du site Ecole En Ligne : tuiles à carré de couleur, cartes blanches
+# avec un liseré coloré en haut ou un bandeau de titre plein, liens en bas de carte.
+# Fonctionne en mode clair et en mode sombre (les cartes suivent le fond du thème).
+#
+# Prérequis (Paramètres › Marketplace, ou HACS avant HA 2026.11) :
+#   - card-mod            https://github.com/thomasloven/lovelace-card-mod
+#   - vertical-stack-in-card  https://github.com/ofekashery/vertical-stack-in-card
+# Sans ces deux cartes, utilisez plutôt examples/dashboard.yaml (cartes natives uniquement).
+#
+# Créez un tableau de bord vide › menu ⋮ › Modifier › menu ⋮ › Éditeur de configuration brute,
+# collez ce fichier (le JSON est du YAML valide), puis remplacez :
+#   - « alice » / « Alice » par le prénom de votre enfant ;
+#   - https://www8.ecoleenligne.be/V01234-56a/ et etp=monecole par l'adresse de votre portail ;
+#   - « Mon école » et la classe « 1A » dans l'en-tête.
+# La tuile « Notification » suppose l'assistant input_datetime.ecole_heure_de_la_notification
+# (voir examples/automation_lecture_portail.yaml).
+# Les styles card-mod s'appliquent quelques secondes après le premier chargement de la page.
+{
+  "views": [
+    {
+      "title": "Alice",
+      "path": "accueil",
+      "icon": "mdi:school-outline",
+      "type": "sections",
+      "max_columns": 3,
+      "sections": [
+        {
+          "type": "grid",
+          "column_span": 3,
+          "cards": [
+            {
+              "type": "tile",
+              "entity": "sensor.alice_a_preparer_pour_demain",
+              "name": "À préparer",
+              "icon": "mdi:bag-personal",
+              "color": "#3c8dbc",
+              "grid_options": {
+                "columns": 6
+              },
+              "card_mod": {
+                "style": {
+                  ".": "ha-card { border-radius: 2px !important; border: none !important; overflow: hidden; }\nha-tile-container { padding: 0 !important; }\nha-tile-icon { --tile-icon-border-radius: 0; --tile-icon-size: 56px; --mdc-icon-size: 28px; }\nha-tile-info { padding: 0 10px; }",
+                  "ha-tile-icon$": ":host { --tile-icon-color: #ffffff !important; }\n.container { background: #3c8dbc; }"
+                }
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.alice_journal_de_classe_signe",
+              "name": "Journal signé",
+              "icon": "mdi:check-decagram",
+              "color": "#00a65a",
+              "grid_options": {
+                "columns": 6
+              },
+              "card_mod": {
+                "style": {
+                  ".": "ha-card { border-radius: 2px !important; border: none !important; overflow: hidden; }\nha-tile-container { padding: 0 !important; }\nha-tile-icon { --tile-icon-border-radius: 0; --tile-icon-size: 56px; --mdc-icon-size: 28px; }\nha-tile-info { padding: 0 10px; }",
+                  "ha-tile-icon$": ":host { --tile-icon-color: #ffffff !important; }\n.container { background: #00a65a; }"
+                }
+              },
+              "state_content": "signe_le",
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "binary_sensor.alice_journal_de_classe_signe",
+                  "state": "on"
+                }
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.alice_journal_de_classe_signe",
+              "name": "Journal à signer",
+              "icon": "mdi:draw-pen",
+              "color": "#f39c12",
+              "grid_options": {
+                "columns": 6
+              },
+              "card_mod": {
+                "style": {
+                  ".": "ha-card { border-radius: 2px !important; border: none !important; overflow: hidden; }\nha-tile-container { padding: 0 !important; }\nha-tile-icon { --tile-icon-border-radius: 0; --tile-icon-size: 56px; --mdc-icon-size: 28px; }\nha-tile-info { padding: 0 10px; }",
+                  "ha-tile-icon$": ":host { --tile-icon-color: #ffffff !important; }\n.container { background: #f39c12; }"
+                }
+              },
+              "state_content": "semaine",
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "binary_sensor.alice_journal_de_classe_signe",
+                  "state_not": "on"
+                }
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.ecole_en_ligne_frais_impayes",
+              "name": "Frais impayés",
+              "icon": "mdi:currency-eur",
+              "color": "#00a65a",
+              "grid_options": {
+                "columns": 6
+              },
+              "card_mod": {
+                "style": {
+                  ".": "ha-card { border-radius: 2px !important; border: none !important; overflow: hidden; }\nha-tile-container { padding: 0 !important; }\nha-tile-icon { --tile-icon-border-radius: 0; --tile-icon-size: 56px; --mdc-icon-size: 28px; }\nha-tile-info { padding: 0 10px; }",
+                  "ha-tile-icon$": ":host { --tile-icon-color: #ffffff !important; }\n.container { background: #00a65a; }"
+                }
+              },
+              "tap_action": {
+                "action": "url",
+                "url_path": "https://www8.ecoleenligne.be/V01234-56a/addons/frais/index.php?action=solde&opt=-1&id=-1&onglet=1&order=asc&etp=monecole"
+              },
+              "visibility": [
+                {
+                  "condition": "numeric_state",
+                  "entity": "sensor.ecole_en_ligne_frais_impayes",
+                  "below": 0.01
+                }
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.ecole_en_ligne_frais_impayes",
+              "name": "Frais impayés",
+              "icon": "mdi:currency-eur",
+              "color": "#dd4b39",
+              "grid_options": {
+                "columns": 6
+              },
+              "card_mod": {
+                "style": {
+                  ".": "ha-card { border-radius: 2px !important; border: none !important; overflow: hidden; }\nha-tile-container { padding: 0 !important; }\nha-tile-icon { --tile-icon-border-radius: 0; --tile-icon-size: 56px; --mdc-icon-size: 28px; }\nha-tile-info { padding: 0 10px; }",
+                  "ha-tile-icon$": ":host { --tile-icon-color: #ffffff !important; }\n.container { background: #dd4b39; }"
+                }
+              },
+              "tap_action": {
+                "action": "url",
+                "url_path": "https://www8.ecoleenligne.be/V01234-56a/addons/frais/index.php?action=solde&opt=-1&id=-1&onglet=1&order=asc&etp=monecole"
+              },
+              "visibility": [
+                {
+                  "condition": "numeric_state",
+                  "entity": "sensor.ecole_en_ligne_frais_impayes",
+                  "above": 0
+                }
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.alice_absences",
+              "name": "Absences",
+              "icon": "mdi:account-cancel",
+              "color": "#dd4b39",
+              "grid_options": {
+                "columns": 6
+              },
+              "card_mod": {
+                "style": {
+                  ".": "ha-card { border-radius: 2px !important; border: none !important; overflow: hidden; }\nha-tile-container { padding: 0 !important; }\nha-tile-icon { --tile-icon-border-radius: 0; --tile-icon-size: 56px; --mdc-icon-size: 28px; }\nha-tile-info { padding: 0 10px; }",
+                  "ha-tile-icon$": ":host { --tile-icon-color: #ffffff !important; }\n.container { background: #dd4b39; }"
+                }
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "input_datetime.ecole_heure_de_la_notification",
+              "name": "Notification",
+              "icon": "mdi:bell-clock",
+              "color": "#605ca8",
+              "grid_options": {
+                "columns": 6
+              },
+              "card_mod": {
+                "style": {
+                  ".": "ha-card { border-radius: 2px !important; border: none !important; overflow: hidden; }\nha-tile-container { padding: 0 !important; }\nha-tile-icon { --tile-icon-border-radius: 0; --tile-icon-size: 56px; --mdc-icon-size: 28px; }\nha-tile-info { padding: 0 10px; }",
+                  "ha-tile-icon$": ":host { --tile-icon-color: #ffffff !important; }\n.container { background: #605ca8; }"
+                }
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.ecole_en_ligne_messages_non_lus",
+              "name": "Messages",
+              "icon": "mdi:email-outline",
+              "color": "#555555",
+              "grid_options": {
+                "columns": 6
+              },
+              "card_mod": {
+                "style": {
+                  ".": "ha-card { border-radius: 2px !important; border: none !important; overflow: hidden; }\nha-tile-container { padding: 0 !important; }\nha-tile-icon { --tile-icon-border-radius: 0; --tile-icon-size: 56px; --mdc-icon-size: 28px; }\nha-tile-info { padding: 0 10px; }",
+                  "ha-tile-icon$": ":host { --tile-icon-color: #ffffff !important; }\n.container { background: #555555; }"
+                }
+              },
+              "tap_action": {
+                "action": "url",
+                "url_path": "https://www8.ecoleenligne.be/V01234-56a/addons/messagerie/index.php?action=input&opt=-1&id=-1&order=desc&etp=monecole"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:vertical-stack-in-card",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Journal de classe",
+                  "icon": "mdi:book-open-page-variant-outline",
+                  "badges": [
+                    {
+                      "type": "entity",
+                      "entity": "binary_sensor.alice_journal_de_classe_signe",
+                      "color": "#00a65a",
+                      "show_state": false,
+                      "show_icon": true,
+                      "name": "Signé",
+                      "icon": "mdi:check-decagram"
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border-bottom: 1px solid var(--divider-color) !important; padding: 4px 12px !important; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "{%- set s = 'binary_sensor.alice_journal_de_classe_signe' -%}{%- set lp = state_attr(s, 'semaine_precedente_signee_le') -%}{%- set lc = state_attr(s, 'signe_le') -%}\n<font color=\"#00a65a\"><ha-icon icon=\"mdi:check-circle-outline\"></ha-icon></font> Semaine {{ state_attr(s, 'semaine_precedente') }} <font color=\"#878787\">signée le {{ as_datetime(lp).strftime('%d/%m à %H:%M') if lp else '?' }}</font><br><font color=\"#00a65a\"><ha-icon icon=\"mdi:check-circle-outline\"></ha-icon></font> Semaine {{ state_attr(s, 'semaine') }} <font color=\"#878787\">signée le {{ as_datetime(lc).strftime('%d/%m à %H:%M') if lc else '?' }}</font>",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "[Ouvrir le portail](https://www8.ecoleenligne.be/V01234-56a/home.php?action=view&opt=-1&id=-1&order=desc&etp=monecole)",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border-top: 1px solid var(--divider-color) !important; text-align: center; }\nha-markdown { padding: 6px 16px !important; }"
+                  }
+                }
+              ],
+              "card_mod": {
+                "style": "ha-card { border: none !important; border-top: 3px solid #00a65a !important; border-radius: 2px !important; overflow: hidden; }"
+              },
+              "visibility": [
+                {
+                  "condition": "template",
+                  "value_template": "{{ is_state('binary_sensor.alice_journal_de_classe_signe', 'on') and state_attr('binary_sensor.alice_journal_de_classe_signe', 'semaine_precedente_signee') != false }}"
+                }
+              ]
+            },
+            {
+              "type": "custom:vertical-stack-in-card",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Journal de classe",
+                  "icon": "mdi:book-open-page-variant-outline",
+                  "badges": [
+                    {
+                      "type": "entity",
+                      "entity": "binary_sensor.alice_journal_de_classe_signe",
+                      "color": "#f39c12",
+                      "show_state": false,
+                      "show_icon": true,
+                      "name": "À signer",
+                      "icon": "mdi:draw-pen"
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border-bottom: 1px solid var(--divider-color) !important; padding: 4px 12px !important; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "{%- set s = 'binary_sensor.alice_journal_de_classe_signe' -%}\n{% for w in [('semaine_precedente', 'semaine_precedente_signee', 'semaine_precedente_signee_le'), ('semaine', none, 'signe_le')] %}{% set ok = state_attr(s, w[1]) if w[1] else is_state(s, 'on') %}{% set le = state_attr(s, w[2]) %}<font color=\"{{ '#00a65a' if ok else '#f39c12' }}\"><ha-icon icon=\"{{ 'mdi:check-circle-outline' if ok else 'mdi:alert-circle-outline' }}\"></ha-icon></font> Semaine {{ state_attr(s, w[0]) }} {% if ok %}<font color=\"#878787\">signée{{ ' le ' ~ as_datetime(le).strftime('%d/%m à %H:%M') if le }}</font>{% else %}<font color=\"#f39c12\">**à signer**</font>{% endif %}<br>{% endfor %}",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "button.alice_signer_le_journal_semaine_precedente",
+                  "name": "Signer la semaine précédente",
+                  "icon": "mdi:draw-pen",
+                  "color": "orange",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "button.press",
+                    "target": {
+                      "entity_id": "button.alice_signer_le_journal_semaine_precedente"
+                    },
+                    "confirmation": {
+                      "text": "Signer le journal de classe de la semaine précédente sur le portail Ecole En Ligne ?"
+                    }
+                  },
+                  "visibility": [
+                    {
+                      "condition": "template",
+                      "value_template": "{{ state_attr('binary_sensor.alice_journal_de_classe_signe', 'semaine_precedente_signee') == false }}"
+                    }
+                  ]
+                },
+                {
+                  "type": "tile",
+                  "entity": "button.alice_signer_le_journal_semaine_en_cours",
+                  "name": "Signer la semaine en cours",
+                  "icon": "mdi:draw-pen",
+                  "color": "blue",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "button.press",
+                    "target": {
+                      "entity_id": "button.alice_signer_le_journal_semaine_en_cours"
+                    },
+                    "confirmation": {
+                      "text": "Signer le journal de classe de la semaine en cours sur le portail Ecole En Ligne ?"
+                    }
+                  },
+                  "visibility": [
+                    {
+                      "condition": "state",
+                      "entity": "binary_sensor.alice_journal_de_classe_signe",
+                      "state": "off"
+                    }
+                  ]
+                }
+              ],
+              "card_mod": {
+                "style": "ha-card { border: none !important; border-top: 3px solid #f39c12 !important; border-radius: 2px !important; overflow: hidden; }"
+              },
+              "visibility": [
+                {
+                  "condition": "template",
+                  "value_template": "{{ not is_state('binary_sensor.alice_journal_de_classe_signe', 'on') or state_attr('binary_sensor.alice_journal_de_classe_signe', 'semaine_precedente_signee') == false }}"
+                }
+              ]
+            },
+            {
+              "type": "custom:vertical-stack-in-card",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "À préparer",
+                  "icon": "mdi:bag-personal-outline",
+                  "badges": [
+                    {
+                      "type": "entity",
+                      "entity": "sensor.alice_a_preparer_pour_demain",
+                      "color": "#ffffff",
+                      "show_state": true,
+                      "show_icon": false
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: #3c8dbc !important; padding: 4px 12px !important; --primary-text-color: #ffffff; --secondary-text-color: #ffffff; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "{%- set jours = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'] -%}\n{%- set p = 'sensor.alice_a_preparer_pour_demain' -%}\n{%- set d = as_datetime(state_attr(p, 'date')).date() if state_attr(p, 'date') else none -%}\n<font color=\"#878787\">{{ 'Pour demain' if d and (d - now().date()).days == 1 else 'Pour ' ~ jours[d.weekday()] ~ ' ' ~ d.strftime('%d/%m') if d else 'Prochain jour de cours' }}</font>\n\n{% for e in state_attr(p, 'elements') or [] %}{% set ev = e.categorie.startswith('Évaluation') %}<font color=\"{{ '#dd4b39' if ev else '#3c8dbc' }}\"><ha-icon icon=\"{{ 'mdi:file-document-edit-outline' if ev else 'mdi:book-open-variant' }}\"></ha-icon></font> **{{ e.matiere }}**<br>{{ e.titre }}{% if ev %} · <font color=\"#dd4b39\">{{ e.categorie | lower }}</font>{% endif %}{% if e.detail and e.detail != e.titre %}<br><small><font color=\"#878787\">{{ e.detail | replace('\\n', ' ') }}</font></small>{% endif %}\n\n{% else %}<font color=\"#00a65a\">Rien à préparer.</font>\n{% endfor %}",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  }
+                }
+              ],
+              "card_mod": {
+                "style": "ha-card { border: 1px solid #3c8dbc !important; border-radius: 2px !important; overflow: hidden; }"
+              }
+            },
+            {
+              "type": "custom:vertical-stack-in-card",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "À venir",
+                  "icon": "mdi:calendar-clock",
+                  "badges": [
+                    {
+                      "type": "entity",
+                      "entity": "sensor.alice_evaluations_a_venir",
+                      "color": "#dd4b39",
+                      "show_state": true,
+                      "show_icon": true,
+                      "name": "éval.",
+                      "icon": "mdi:file-document-edit-outline"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "sensor.alice_devoirs_a_venir",
+                      "color": "#3c8dbc",
+                      "show_state": true,
+                      "show_icon": true,
+                      "name": "devoirs",
+                      "icon": "mdi:book-open-variant"
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border-bottom: 1px solid var(--divider-color) !important; padding: 4px 12px !important; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "{%- set jours = ['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'] -%}\n{%- set items = ((state_attr('sensor.alice_evaluations_a_venir', 'elements') or []) + (state_attr('sensor.alice_devoirs_a_venir', 'elements') or [])) | sort(attribute='date') -%}\n{% for e in items %}{% set dd = as_datetime(e.date).date() %}{% set n = (dd - now().date()).days %}{% set ev = e.categorie.startswith('Évaluation') %}<font color=\"{{ '#dd4b39' if n <= 1 else '#878787' }}\">{{ \"**aujourd'hui**\" if n == 0 else '**demain**' if n == 1 else jours[dd.weekday()] ~ ' ' ~ dd.strftime('%d/%m') }}</font> · <font color=\"{{ '#dd4b39' if ev else '#3c8dbc' }}\"><ha-icon icon=\"{{ 'mdi:file-document-edit-outline' if ev else 'mdi:book-open-variant' }}\"></ha-icon></font> **{{ e.matiere }}** — {{ e.titre }}\n\n{% else %}<font color=\"#00a65a\">Rien de prévu dans les 30 prochains jours de cours.</font>{% endfor %}",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  }
+                }
+              ],
+              "card_mod": {
+                "style": "ha-card { border: none !important; border-top: 3px solid #3c8dbc !important; border-radius: 2px !important; overflow: hidden; }"
+              }
+            },
+            {
+              "type": "custom:vertical-stack-in-card",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Documents à votre disposition",
+                  "icon": "mdi:folder-open-outline",
+                  "badges": [
+                    {
+                      "type": "entity",
+                      "entity": "sensor.alice_documents",
+                      "color": "#ffffff",
+                      "show_state": true,
+                      "show_icon": false
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: #f39c12 !important; padding: 4px 12px !important; --primary-text-color: #ffffff; --secondary-text-color: #ffffff; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% for d in state_attr('sensor.alice_documents', 'derniers_documents') or [] %}<font color=\"#dd4b39\"><ha-icon icon=\"mdi:file-pdf-box\"></ha-icon></font> [{{ d.titre }}]({{ d.url }})<br><small><font color=\"#878787\">{{ d.matiere }} › {{ d.dossier }}{{ ' · ' ~ as_datetime(d.depose_le).strftime('%d/%m/%Y') if d.depose_le }}</font></small>\n\n{% else %}<font color=\"#878787\">Aucun document.</font>{% endfor %}",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "[Accéder aux autres documents](https://www8.ecoleenligne.be/V01234-56a/addons/cloud/index.php?action=liste&opt=-1&id=-1&order=asc&etp=monecole)",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border-top: 1px solid var(--divider-color) !important; text-align: center; }\nha-markdown { padding: 6px 16px !important; }"
+                  }
+                }
+              ],
+              "card_mod": {
+                "style": "ha-card { border: 1px solid #f39c12 !important; border-radius: 2px !important; overflow: hidden; }"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:vertical-stack-in-card",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Calendrier scolaire",
+                  "icon": "mdi:calendar-star",
+                  "badges": [
+                    {
+                      "type": "entity",
+                      "entity": "sensor.ecole_en_ligne_evenements_du_calendrier",
+                      "color": "#dd4b39",
+                      "show_state": true,
+                      "show_icon": false
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border-bottom: 1px solid var(--divider-color) !important; padding: 4px 12px !important; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "{%- set jours = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'] -%}\n{% for e in state_attr('sensor.ecole_en_ligne_evenements_du_calendrier', 'prochains_evenements') or [] %}{% set d1 = as_datetime(e.debut) %}{% set d2 = as_datetime(e.fin) %}{% set n = (d1.date() - now().date()).days %}<font color=\"{{ '#dd4b39' if n <= 7 else '#878787' }}\">**{{ jours[d1.weekday()] }} {{ d1.strftime('%d/%m') }}**{{ ' → ' ~ jours[d2.weekday()] ~ ' ' ~ d2.strftime('%d/%m') if d2.date() != d1.date() }}</font> · {{ e.titre }}{{ ' · ' ~ d1.strftime('%H:%M') ~ '–' ~ d2.strftime('%H:%M') if d2.date() == d1.date() and d1.hour > 8 }}\n\n{% else %}<font color=\"#878787\">Aucun événement dans les 60 prochains jours.</font>{% endfor %}",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  }
+                }
+              ],
+              "card_mod": {
+                "style": "ha-card { border: none !important; border-top: 3px solid #dd4b39 !important; border-radius: 2px !important; overflow: hidden; }"
+              }
+            },
+            {
+              "type": "custom:vertical-stack-in-card",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Absences",
+                  "icon": "mdi:account-cancel-outline",
+                  "badges": [
+                    {
+                      "type": "entity",
+                      "entity": "sensor.alice_absences",
+                      "color": "#dd4b39",
+                      "show_state": true,
+                      "show_icon": false
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border-bottom: 1px solid var(--divider-color) !important; padding: 4px 12px !important; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "{%- set jours = ['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'] -%}\n{% for a in (state_attr('sensor.alice_absences', 'dernieres_absences') or [])[:5] %}{% set dd = as_datetime(a.date).date() if a.date is string and a.date[:2] == '20' else none %}{% set nd = a.type == 'Non Défini' %}<font color=\"#878787\">{{ jours[dd.weekday()] ~ ' ' ~ dd.strftime('%d/%m') if dd else a.date }}</font> · <font color=\"{{ '#f39c12' if nd else '#00a65a' }}\">{{ a.type }}</font> · {{ a.periodes | count }} pér.<br>{% else %}<font color=\"#00a65a\">Aucune absence.</font>{% endfor %}",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "[Accéder aux absences](https://www8.ecoleenligne.be/V01234-56a/home.php?action=view&opt=-1&id=-1&order=desc&etp=monecole)",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border-top: 1px solid var(--divider-color) !important; text-align: center; }\nha-markdown { padding: 6px 16px !important; }"
+                  }
+                }
+              ],
+              "card_mod": {
+                "style": "ha-card { border: none !important; border-top: 3px solid #dd4b39 !important; border-radius: 2px !important; overflow: hidden; }"
+              }
+            },
+            {
+              "type": "custom:vertical-stack-in-card",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Vie scolaire",
+                  "icon": "mdi:clipboard-list-outline",
+                  "badges": [],
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: #3c8dbc !important; padding: 4px 12px !important; --primary-text-color: #ffffff; --secondary-text-color: #ffffff; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "Rapports de comportement : **{{ states('sensor.alice_rapports_de_comportement') }}**<br>Messages non lus : **{{ states('sensor.ecole_en_ligne_messages_non_lus') }}**",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% for m in state_attr('sensor.ecole_en_ligne_messages_non_lus', 'derniers_messages') or [] %}{{ '<font color=\"#dd4b39\">●</font> ' if m.non_lu }}**{{ m.expediteur }}** — {{ m.sujet }} <font color=\"#878787\">· {{ m.date }}</font>\n\n{% endfor %}",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  },
+                  "visibility": [
+                    {
+                      "condition": "template",
+                      "value_template": "{{ (state_attr('sensor.ecole_en_ligne_messages_non_lus', 'boite_de_reception') or 0) > 0 }}"
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "content": "[Ouvrir la messagerie](https://www8.ecoleenligne.be/V01234-56a/addons/messagerie/index.php?action=input&opt=-1&id=-1&order=desc&etp=monecole)",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border-top: 1px solid var(--divider-color) !important; text-align: center; }\nha-markdown { padding: 6px 16px !important; }"
+                  }
+                }
+              ],
+              "card_mod": {
+                "style": "ha-card { border: 1px solid #3c8dbc !important; border-radius: 2px !important; overflow: hidden; }"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:vertical-stack-in-card",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Bulletins",
+                  "icon": "mdi:certificate-outline",
+                  "badges": [
+                    {
+                      "type": "entity",
+                      "entity": "sensor.alice_bulletin",
+                      "color": "#00a65a",
+                      "show_state": true,
+                      "show_icon": false
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border-bottom: 1px solid var(--divider-color) !important; padding: 4px 12px !important; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "{%- set b = 'sensor.alice_bulletin' -%}{%- set per = state_attr(b, 'periode') -%}\n{% for l in state_attr(b, 'matieres') or [] %}{% set n = l.notes.get(per, '') if per else '' %}{% if n %}{% set v = n | replace(',', '.') | float(none) %}<font color=\"#878787\">{{ l.matiere }} :</font> <font color=\"{{ '#878787' if v is none else '#00a65a' if v >= 14 else '#f39c12' if v >= 10 else '#dd4b39' }}\">{{ n }} / 20</font><br>{% endif %}{% endfor %}",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "[Son bulletin](https://www8.ecoleenligne.be/V01234-56a/home.php?action=view&opt=-1&id=-1&order=desc&etp=monecole)",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border-top: 1px solid var(--divider-color) !important; text-align: center; }\nha-markdown { padding: 6px 16px !important; }"
+                  }
+                }
+              ],
+              "card_mod": {
+                "style": "ha-card { border: none !important; border-top: 3px solid #00a65a !important; border-radius: 2px !important; overflow: hidden; }"
+              }
+            },
+            {
+              "type": "custom:vertical-stack-in-card",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Résultats",
+                  "icon": "mdi:chart-bar",
+                  "badges": [
+                    {
+                      "type": "entity",
+                      "entity": "sensor.alice_moyenne_des_cotes",
+                      "color": "#00a65a",
+                      "show_state": true,
+                      "show_icon": true,
+                      "name": "Moyenne",
+                      "icon": "mdi:chart-bar"
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border-bottom: 1px solid var(--divider-color) !important; padding: 4px 12px !important; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "{%- set cotes = state_attr('sensor.alice_derniere_cote', 'dernieres_cotes') or [] -%}\n{% for c in cotes %}{% set pc = c.pourcentage %}{% set col = '#00a65a' if pc is number and pc >= 70 else '#f39c12' if pc is number and pc >= 50 else '#dd4b39' if pc is number else '#878787' %}<font color=\"#878787\">{{ as_datetime(c.date).strftime('%d/%m') if c.date else '' }}</font> · **{{ c.matiere }}** — {{ c.titre }} · <font color=\"{{ col }}\">**{{ c.cote }}/{{ c.max_cote }}**</font>\n\n{% else %}<font color=\"#878787\">Aucune cote encodée.</font>{% endfor %}\n{% set pm = state_attr('sensor.alice_moyenne_des_cotes', 'par_matiere') or {} %}{% if pm %}<small><font color=\"#878787\">Par matière : {% for m, v in pm.items() %}{{ m }} {{ v | round(0) | int if v is number else '–' }} %{{ ' · ' if not loop.last }}{% endfor %}</font></small>{% endif %}",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  }
+                }
+              ],
+              "card_mod": {
+                "style": "ha-card { border: none !important; border-top: 3px solid #00a65a !important; border-radius: 2px !important; overflow: hidden; }"
+              }
+            },
+            {
+              "type": "custom:vertical-stack-in-card",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Suivi des progrès",
+                  "icon": "mdi:chart-timeline-variant",
+                  "badges": [
+                    {
+                      "type": "entity",
+                      "entity": "sensor.alice_dernier_resultat",
+                      "color": "#00c0ef",
+                      "show_state": true,
+                      "show_icon": false
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border-bottom: 1px solid var(--divider-color) !important; padding: 4px 12px !important; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "{%- set r = state_attr('sensor.alice_dernier_resultat', 'derniers_resultats') or [] -%}\n{%- set col = {'A': '#0F9ED5', 'B': '#5a9e1f', 'C': '#c99a00', 'D': '#f39c12'} -%}\n{% for t in r[:5] %}<font color=\"#878787\">{{ as_datetime(t.partage_le).strftime('%d/%m') if t.partage_le else '' }}</font> · **{{ t.matiere }}** — {{ t.titre }} · <font color=\"{{ col.get(t.niveau, '#878787') }}\">**{{ t.niveau or '' }}**{{ ' (' ~ t.cote ~ ')' if t.cote }}</font>{% if t.remarque %}<br><small><font color=\"#878787\">{{ t.remarque }}</font></small>{% endif %}\n\n{% else %}<font color=\"#878787\">Aucun résultat partagé.</font>{% endfor %}",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  }
+                },
+                {
+                  "type": "heading",
+                  "heading": "Unités d'apprentissage",
+                  "icon": "mdi:view-grid-outline",
+                  "badges": [
+                    {
+                      "type": "entity",
+                      "entity": "sensor.alice_unites_evaluees",
+                      "color": "#00c0ef",
+                      "show_state": true,
+                      "show_icon": false
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border-bottom: 1px solid var(--divider-color) !important; padding: 4px 12px !important; }"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "{%- set u = 'sensor.alice_unites_evaluees' -%}{%- set rep = state_attr(u, 'repartition') or {} -%}\n{%- set col = {'A': '#0F9ED5', 'B': '#5a9e1f', 'C': '#c99a00', 'D': '#f39c12'} -%}\n{% for n in ['A', 'B', 'C', 'D'] %}<font color=\"{{ col[n] }}\">**{{ n }}** {{ rep.get(n, 0) }}</font>{{ ' · ' if not loop.last }}{% endfor %} <font color=\"#878787\">· {{ states(u) }} évaluées sur {{ state_attr(u, 'total_unites') }}</font>\n\n{% for x in state_attr(u, 'unites') or [] %}<font color=\"{{ col.get(x.niveau, '#878787') }}\">**{{ x.niveau or '·' }}**</font> **{{ x.matiere }}** — {{ x.unite }} {{ x.libelle }}{{ ' · ' ~ x.cote ~ '/20' if x.cote }}{% if x.commentaire %}<br><small><font color=\"#878787\">{{ x.commentaire }}</font></small>{% endif %}\n\n{% endfor %}<small><font color=\"#878787\">A : attendus atteints et dépassés · B : atteints, à consolider · C : en voie d'être atteints · D : non atteints</font></small>",
+                  "card_mod": {
+                    "style": "ha-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; }"
+                  }
+                }
+              ],
+              "card_mod": {
+                "style": "ha-card { border: none !important; border-top: 3px solid #00c0ef !important; border-radius: 2px !important; overflow: hidden; }"
+              }
+            }
+          ]
+        }
+      ],
+      "header": {
+        "layout": "start",
+        "card": {
+          "type": "markdown",
+          "text_only": true,
+          "content": "## Accueil <font color=\"#878787\"><small>Mon école · Alice · 1A · semaine {{ now().isocalendar()[1] }}</small></font>"
+        }
+      }
+    }
+  ]
+}

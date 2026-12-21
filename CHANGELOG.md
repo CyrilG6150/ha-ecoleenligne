@@ -1,5 +1,12 @@
 # Journal des versions
 
+## Non publié
+
+- Nouvel exemple facultatif `dashboard_portail.yaml` : tableau de bord au look du
+  portail (tuiles à carré de couleur, liseré ou bandeau coloré par bloc, liens en bas
+  de carte, carte Absences), avec card-mod et vertical-stack-in-card. L'exemple
+  `dashboard.yaml` en cartes natives reste la référence.
+
 ## 0.4.1
 
 - Après un échec de lecture du portail (coupure réseau ou DNS, portail indisponible),

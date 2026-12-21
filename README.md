@@ -221,6 +221,23 @@ Le dossier [`examples/`](examples) contient :
   > Chaque colonne est une seule section : c'est ce qui évite les vides que laissent
   > des sections de hauteurs différentes. Une section n'a qu'un fond de couleur, d'où
   > une couleur par colonne plutôt que par bloc.
+- [`dashboard_portail.yaml`](examples/dashboard_portail.yaml) : variante plus fidèle
+  au look du portail, **facultative**. Elle demande deux cartes communautaires,
+  [card-mod](https://github.com/thomasloven/lovelace-card-mod) et
+  [vertical-stack-in-card](https://github.com/ofekashery/vertical-stack-in-card), à
+  installer depuis la Marketplace (ou HACS avant Home Assistant 2026.11).
+  - Tuiles avec un grand carré de couleur à gauche, comme les soldes du portail.
+  - Chaque bloc a sa propre couleur : liseré en haut (journal, à venir, calendrier,
+    absences, bulletins, résultats, suivi des progrès) ou bandeau de titre plein
+    (à préparer, documents, vie scolaire).
+  - Liens en bas de carte vers le portail (« Son bulletin », « Accéder aux autres
+    documents », « Ouvrir la messagerie »...).
+  - Fonctionne en mode clair et sombre ; les styles ne s'appliquent qu'à ce tableau
+    de bord.
+
+  Même disposition en trois colonnes, avec en plus une carte **Absences** au centre.
+  Les styles card-mod peuvent mettre quelques secondes à s'appliquer au premier
+  chargement, et sont à revérifier après une mise à jour de Home Assistant.
 
 ## Fonctionnement et respect du portail
 
